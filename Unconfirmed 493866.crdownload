@@ -1,0 +1,35 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const balloonContainer = document.querySelector('.balloon-container');
+    const popSound = document.getElementById('pop-sound');
+
+    // Function to create a new balloon
+    function createBalloon() {
+        const balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        balloon.style.left = Math.random() * 90 + 'vw'; // Random horizontal position
+        balloon.style.animationDuration = (Math.random() * 5 + 5) + 's'; // Random animation duration
+        balloon.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 70%)`; // Random color
+        balloonContainer.appendChild(balloon);
+
+        // Add click listener for popping
+        balloon.addEventListener('click', () => {
+            if (popSound) {
+                popSound.currentTime = 0; // Rewind to start for quick playback
+                popSound.play();
+            }
+            balloon.style.transform = 'scale(1.5)'; // Quick visual pop
+            balloon.style.opacity = '0';
+            setTimeout(() => {
+                balloon.remove(); // Remove balloon after pop animation
+            }, 300);
+        });
+
+        // Remove balloon once it's off-screen to prevent memory leaks
+        balloon.addEventListener('animationend', () => {
+            balloon.remove();
+        });
+    }
+
+    // Generate balloons continuously
+    setInterval(createBalloon, 1000); // Create a new balloon every 1 second
+});
